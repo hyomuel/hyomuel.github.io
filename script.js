@@ -767,18 +767,7 @@ orb.addEventListener('click', function () {
 
     /* ---------- 학습 허브 ---------- */
 
-    var studyHub = document.getElementById('studyHub');
-
-    if (studyHub) {
-        var studyStorageKey = 'hyomuel-study-language';
-        var languageCards = studyHub.querySelectorAll('.language-card');
-        var languageStatus = document.getElementById('languageStatus');
-        var roadmapTitle = document.getElementById('roadmapTitle');
-        var roadmapDesc = document.getElementById('roadmapDesc');
-        var roadmapTags = document.getElementById('roadmapTags');
-        var roadmapList = document.getElementById('roadmapList');
-
-        var studyTracks = {
+    var studyTracks = {
             web: {
                 name: '웹 기초',
                 title: 'HTML · CSS · JavaScript',
@@ -845,6 +834,17 @@ orb.addEventListener('click', function () {
             }
         };
 
+    var studyHub = document.getElementById('studyHub');
+
+    if (studyHub) {
+        var studyStorageKey = 'hyomuel-study-language';
+        var languageCards = studyHub.querySelectorAll('.language-card');
+        var languageStatus = document.getElementById('languageStatus');
+        var roadmapTitle = document.getElementById('roadmapTitle');
+        var roadmapDesc = document.getElementById('roadmapDesc');
+        var roadmapTags = document.getElementById('roadmapTags');
+        var roadmapList = document.getElementById('roadmapList');
+
         var getStoredTrack = function () {
             try {
                 var saved = window.localStorage.getItem(studyStorageKey);
@@ -891,6 +891,10 @@ orb.addEventListener('click', function () {
                     var item = document.createElement('li');
                     item.className = 'study-week';
 
+                    var link = document.createElement('a');
+                    link.className = 'study-week__link';
+                    link.href = 'lesson.html?track=' + encodeURIComponent(resolvedKey) + '&week=' + (index + 1);
+
                     var num = document.createElement('span');
                     num.className = 'study-week__num';
                     num.textContent = ('0' + (index + 1)).slice(-2);
@@ -913,8 +917,9 @@ orb.addEventListener('click', function () {
                     body.appendChild(title);
                     body.appendChild(desc);
                     body.appendChild(output);
-                    item.appendChild(num);
-                    item.appendChild(body);
+                    link.appendChild(num);
+                    link.appendChild(body);
+                    item.appendChild(link);
                     roadmapList.appendChild(item);
                 });
             }
@@ -938,6 +943,69 @@ orb.addEventListener('click', function () {
 
         if (languageStatus) {
             languageStatus.textContent = '현재 ' + studyTracks[initialTrack].name + ' 트랙 · 선택은 이 브라우저에 자동 저장됩니다.';
+        }
+    }
+
+    /* ---------- 학습 문서 ---------- */
+
+    var lessonPage = document.querySelector('[data-lesson-page]');
+
+    if (lessonPage) {
+        var lessonParams = new URLSearchParams(window.location.search);
+        var requestedTrack = lessonParams.get('track');
+        var requestedWeek = parseInt(lessonParams.get('week'), 10);
+        var lessonTrackKey = studyTracks[requestedTrack] ? requestedTrack : 'web';
+        var lessonTrack = studyTracks[lessonTrackKey];
+        var lessonWeek = requestedWeek >= 1 && requestedWeek <= lessonTrack.weeks.length ? requestedWeek : 1;
+        var lesson = lessonTrack.weeks[lessonWeek - 1];
+
+        var setLessonText = function (id, text) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = text;
+        };
+
+        document.title = lesson.title + ' · ' + lessonTrack.name + ' | 효무엘';
+
+        var lessonMetaDesc = document.querySelector('meta[name="description"]');
+        if (lessonMetaDesc) {
+            lessonMetaDesc.setAttribute('content', lesson.title + ' — ' + lessonTrack.name + ' ' + lessonWeek + '주차 학습 문서입니다.');
+        }
+
+        setLessonText('lessonTitle', lesson.title);
+        setLessonText('lessonLead', lesson.desc);
+        setLessonText('lessonTrack', lessonTrack.name + ' 트랙');
+        setLessonText('lessonWeek', lessonWeek + '주차');
+        setLessonText('lessonOutput', lesson.output);
+        setLessonText('goalDesc', lesson.desc + ' 이번 주에는 아래 결과물을 완성하는 것을 목표로 합니다.');
+        setLessonText('goalOutput', lesson.output);
+        setLessonText('conceptDesc', lesson.title + '의 핵심 개념을 익히고, 작은 예제부터 직접 작성해 봅니다.');
+        setLessonText('practiceDesc', lessonTrack.name + ' 트랙의 ' + lessonWeek + '주차 목표는 ' + lesson.output + '입니다. 로드맵을 참고해 직접 코드를 작성해 보고, 막히면 이전 주차 내용을 다시 확인하세요.');
+
+        var isWebTrack = lessonTrackKey === 'web';
+        var lessonLiveSection = document.getElementById('liveSection');
+        var lessonLiveToc = document.getElementById('liveToc');
+        if (lessonLiveSection) lessonLiveSection.hidden = !isWebTrack;
+        if (lessonLiveToc) lessonLiveToc.hidden = !isWebTrack;
+
+        var prevLink = document.getElementById('prevLink');
+        var prevTitle = document.getElementById('prevTitle');
+        var nextLink = document.getElementById('nextLink');
+        var nextTitle = document.getElementById('nextTitle');
+
+        if (lessonWeek > 1) {
+            if (prevLink) prevLink.href = 'lesson.html?track=' + encodeURIComponent(lessonTrackKey) + '&week=' + (lessonWeek - 1);
+            if (prevTitle) prevTitle.textContent = (lessonWeek - 1) + '주차 · ' + lessonTrack.weeks[lessonWeek - 2].title;
+        } else {
+            if (prevLink) prevLink.href = 'study.html';
+            if (prevTitle) prevTitle.textContent = '학습 허브';
+        }
+
+        if (lessonWeek < lessonTrack.weeks.length) {
+            if (nextLink) nextLink.href = 'lesson.html?track=' + encodeURIComponent(lessonTrackKey) + '&week=' + (lessonWeek + 1);
+            if (nextTitle) nextTitle.textContent = (lessonWeek + 1) + '주차 · ' + lessonTrack.weeks[lessonWeek].title;
+        } else {
+            if (nextLink) nextLink.href = 'project.html';
+            if (nextTitle) nextTitle.textContent = '프로젝트 상세 템플릿';
         }
     }
 })();

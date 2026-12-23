@@ -17,6 +17,7 @@
 ├── index.html    # 시맨틱 마크업, SEO 메타/JSON-LD
 ├── pages/
 │   ├── study.html    # 학습 허브 (언어 선택 + 8주 로드맵)
+│   ├── lesson.html   # 주차별 학습 문서 (track·week 쿼리로 내용 표시)
 │   ├── template.html # 새 페이지용 템플릿 (헤더·본문·목차·푸터·라이브 코드)
 │   └── project.html  # 프로젝트 상세 페이지용 변형 템플릿
 ├── styles.css    # 디자인 토큰과 반응형 스타일
@@ -64,6 +65,7 @@ npx serve .
 - 웹 기초(HTML·CSS·JavaScript), Python, Java, C 4개 트랙 제공
 - 언어 카드를 선택하면 로드맵 제목·설명·태그·주차별 목표와 결과물이 갱신됨
 - 선택한 언어는 `localStorage`(`hyomuel-study-language`)에 저장되어 다음 방문 시에도 유지됨
+- 주차 카드를 클릭하면 `lesson.html?track=web&week=1` 형태의 해당 학습 문서로 이동하며, 이전/다음 주차 링크로 이어서 볼 수 있음
 - 로드맵 데이터는 `script.js`의 `studyTracks` 객체에서 수정할 수 있음
 
 ## 커스터마이징

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학습 문서 | 효무엘</title>
+    <meta name="description" content="선택한 언어 트랙의 주차별 학습 문서입니다.">
+    <meta name="author" content="효무엘">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://github.hyomuel.com/pages/lesson.html">
+    <meta property="og:title" content="학습 문서 | 효무엘">
+    <meta property="og:description" content="선택한 언어 트랙의 주차별 학습 문서입니다.">
+    <meta property="og:image" content="https://github.hyomuel.com/image.png">
+    <meta property="og:locale" content="ko_KR">
+
+    <meta name="theme-color" content="#F2EDE3">
+
+    <link rel="canonical" href="https://github.hyomuel.com/pages/lesson.html">
+
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../image.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../image.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../image.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="container header__inner">
+            <a href="../index.html" class="brand" aria-label="효무엘 — 홈으로">
+                <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d="M50 0C53 30 70 47 100 50 70 53 53 70 50 100 47 70 30 53 0 50 30 47 47 30 50 0Z"/>
+                </svg>
+                <span class="brand__name">효무엘</span>
+                <span class="brand__tag">/ study</span>
+            </a>
+
+            <nav class="nav" id="primaryNav" aria-label="메인 네비게이션">
+                <ul class="nav__list">
+                    <li><a class="nav__link" href="../index.html#about"><span class="nav__num">01</span>소개</a></li>
+                    <li><a class="nav__link" href="../index.html#work"><span class="nav__num">02</span>작업</a></li>
+                    <li><a class="nav__link" href="../index.html#contact"><span class="nav__num">03</span>연락처</a></li>
+                    <li><a class="nav__link is-active" href="study.html" aria-current="page"><span class="nav__num">04</span>학습</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__actions">
+                <a href="../index.html#contact" class="btn btn--ink btn--sm header__cta">연락하기 <span aria-hidden="true">↗</span></a>
+                <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" data-lesson-page>
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero__inner">
+                    <span class="eyebrow reveal"><span class="eyebrow__num">00</span> Study / Lesson</span>
+                    <h1 class="page-hero__title reveal" id="lessonTitle">학습 문서</h1>
+                    <p class="page-hero__lead reveal" id="lessonLead">
+                        선택한 언어 트랙의 주차별 학습 내용을 정리합니다.
+                    </p>
+                    <ul class="page-meta reveal" aria-label="학습 문서 정보">
+                        <li class="page-meta__item"><i class="fas fa-code" aria-hidden="true"></i><span id="lessonTrack">웹 기초</span></li>
+                        <li class="page-meta__item"><i class="far fa-calendar" aria-hidden="true"></i><span id="lessonWeek">1주차</span></li>
+                        <li class="page-meta__item"><i class="fas fa-flag-checkered" aria-hidden="true"></i><span id="lessonOutput">프로필 카드 페이지</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-body">
+            <div class="container page-layout">
+                <article class="prose">
+                    <h2 id="goal">학습 목표</h2>
+                    <p id="goalDesc">이번 주에 무엇을 배우고 만들지 정리합니다.</p>
+                    <div class="callout">
+                        <strong>이번 주 결과물:</strong>
+                        <span id="goalOutput">프로필 카드 페이지</span>
+                    </div>
+
+                    <h2 id="concept">핵심 개념</h2>
+                    <p id="conceptDesc">
+                        이번 주에는 로드맵의 목표를 따라 핵심 개념을 익히고, 작은 예제부터 직접 작성해 봅니다.
+                    </p>
+                    <p>
+                        개념을 읽는 것만으로는 오래 기억에 남지 않습니다.
+                        배운 내용을 바로 코드로 옮기고, 왜 이렇게 동작하는지 한 줄씩 설명해 보세요.
+                    </p>
+
+                    <h2 id="practice">직접 해보기</h2>
+                    <p id="practiceDesc">
+                        이번 주 결과물을 목표로 직접 코드를 작성해 봅니다.
+                        막히면 로드맵으로 돌아가 이전 주차의 내용을 다시 확인하세요.
+                    </p>
+                    <ul>
+                        <li>이번 주 핵심 개념을 내 말로 한 문단 정리하기</li>
+                        <li>예제 코드를 직접 타이핑하고 결과 확인하기</li>
+                        <li>결과물을 완성한 뒤 코드를 한 번 정리하기</li>
+                        <li>배운 점과 막혔던 점을 README에 기록하기</li>
+                    </ul>
+
+                    <div id="liveSection" hidden>
+                        <h3 id="live">라이브 코드로 실습하기</h3>
+                        <p>HTML, CSS, JavaScript를 바꾸면 미리보기가 실시간으로 갱신됩니다. 이번 주 개념을 바로 실험해 보세요.</p>
+
+                        <div class="live-editor reveal" id="liveEditor">
+                            <div class="live-editor__pane">
+                                <div class="live-editor__tabs" role="tablist" aria-label="코드 종류">
+                                    <button class="live-editor__tab is-active" type="button" role="tab" aria-selected="true" data-lang="html">HTML</button>
+                                    <button class="live-editor__tab" type="button" role="tab" aria-selected="false" data-lang="css">CSS</button>
+                                    <button class="live-editor__tab" type="button" role="tab" aria-selected="false" data-lang="js">JS</button>
+                                </div>
+
+                                <div class="live-editor__presets" aria-label="예제 선택">
+                                    <span class="live-editor__presets-label">예제</span>
+                                    <button class="live-editor__preset is-active" type="button" data-preset="card">기본 카드</button>
+                                    <button class="live-editor__preset" type="button" data-preset="counter">카운터</button>
+                                    <button class="live-editor__preset" type="button" data-preset="animation">애니메이션</button>
+                                </div>
+
+                                <div class="live-editor__editors">
+                                    <textarea class="live-editor__code" id="liveCodeHtml" name="liveCodeHtml" data-lang="html" spellcheck="false" aria-label="HTML 코드">&lt;div class="card"&gt;
+  &lt;h1&gt;안녕, 라이브 코드!&lt;/h1&gt;
+  &lt;p&gt;왼쪽 코드를 고치면 오른쪽 화면이 바로 바뀝니다.&lt;/p&gt;
+  &lt;button id="hello"&gt;클릭해 보세요&lt;/button&gt;
+&lt;/div&gt;</textarea>
+                                    <textarea class="live-editor__code" id="liveCodeCss" name="liveCodeCss" data-lang="css" spellcheck="false" aria-label="CSS 코드" hidden>body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.card {
+  padding: 28px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 8px 8px 0 #ff5a1f;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.4rem;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #13120f;
+  color: #f2ede3;
+  cursor: pointer;
+}</textarea>
+                                    <textarea class="live-editor__code" id="liveCodeJs" name="liveCodeJs" data-lang="js" spellcheck="false" aria-label="JavaScript 코드" hidden>document.getElementById('hello').addEventListener('click', function () {
+  this.textContent = '잘 동작해요!';
+});</textarea>
+                                </div>
+
+                                <div class="live-editor__bar">
+                                    <span class="live-editor__status" id="liveStatus" role="status" aria-live="polite">실시간 미리보기</span>
+                                    <div class="live-editor__actions">
+                                        <button class="btn btn--ghost btn--sm" id="liveCopy" type="button">복사</button>
+                                        <button class="btn btn--ghost btn--sm" id="liveOpen" type="button">새 창</button>
+                                        <button class="btn btn--ghost btn--sm" id="liveReset" type="button">초기화</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="live-editor__preview">
+                                <div class="live-editor__preview-bar" aria-hidden="true">
+                                    <span class="dot dot--red"></span>
+                                    <span class="dot dot--amber"></span>
+                                    <span class="dot dot--green"></span>
+                                    <span class="live-editor__preview-label">미리보기</span>
+                                </div>
+                                <iframe class="live-editor__frame" id="livePreview" title="코드 실행 결과" sandbox="allow-scripts"></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 id="next">다음 단계</h2>
+                    <p>
+                        결과물을 완성했다면 배운 내용을 짧게라도 기록으로 남겨 보세요.
+                        <a href="study.html">학습 허브</a>에서 다른 언어나 주차를 선택할 수도 있습니다.
+                    </p>
+
+                    <nav class="page-nav" aria-label="학습 문서 이동">
+                        <a class="page-nav__link" id="prevLink" href="study.html">
+                            <span class="page-nav__label">← 이전</span>
+                            <span class="page-nav__title" id="prevTitle">학습 허브</span>
+                        </a>
+                        <a class="page-nav__link page-nav__link--next" id="nextLink" href="study.html">
+                            <span class="page-nav__label">다음 →</span>
+                            <span class="page-nav__title" id="nextTitle">다음 주차</span>
+                        </a>
+                    </nav>
+                </article>
+
+                <aside class="page-aside" aria-label="목차">
+                    <nav class="toc">
+                        <p class="toc__title">On this page</p>
+                        <ul class="toc__list">
+                            <li><a href="#goal">학습 목표</a></li>
+                            <li><a href="#concept">핵심 개념</a></li>
+                            <li><a href="#practice">직접 해보기</a></li>
+                            <li id="liveToc" hidden><a href="#live">라이브 코드</a></li>
+                            <li><a href="#next">다음 단계</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <a href="../index.html" class="brand" aria-label="효무엘 — 홈으로">
+                        <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true">
+                            <path d="M50 0C53 30 70 47 100 50 70 53 53 70 50 100 47 70 30 53 0 50 30 47 47 30 50 0Z"/>
+                        </svg>
+                        <span class="brand__name">효무엘</span>
+                    </a>
+                    <p class="footer__tagline">미래로 걸어나가는 개발자가 되자.</p>
+                </div>
+                <div class="socials">
+                    <a href="https://github.com/hyomuel" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://linkedin.com/in/hyomuel" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://twitter.com/hyomuel" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="mailto:help@hyomuel.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span id="year">2025</span> 효무엘. All rights reserved.</p>
+                <a href="#top" class="footer__top-link">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>
