@@ -15,6 +15,9 @@
 
 ```
 ├── index.html    # 시맨틱 마크업, SEO 메타/JSON-LD
+├── pages/
+│   ├── template.html # 새 페이지용 템플릿 (헤더·본문·목차·푸터·라이브 코드)
+│   └── project.html  # 프로젝트 상세 페이지용 변형 템플릿
 ├── styles.css    # 디자인 토큰과 반응형 스타일
 ├── script.js     # 내비게이션, 스크롤/리빌 애니메이션, 시계, 폼 검증
 ├── image.png     # 프로필 이미지
@@ -40,6 +43,18 @@ python -m http.server 8000
 # 또는
 npx serve .
 ```
+
+## 페이지 템플릿
+
+새 페이지를 만들 때는 `pages/template.html`을 같은 `pages/` 폴더에 복사해서 사용합니다.
+
+- `<title>`, `description`, `canonical`을 새 페이지에 맞게 수정
+- `.page-hero`의 eyebrow, 제목, 설명, 메타 정보 교체
+- `<article class="prose">` 안에 본문 작성 (목차가 필요 없으면 `<aside class="page-aside">` 삭제)
+- 템플릿은 `pages/` 폴더 기준으로 `../styles.css`, `../script.js` 같은 상대 경로가 적용되어 있음
+- `인용문과 코드` 아래의 `#liveEditor`는 HTML/CSS/JS를 입력하면 바로 미리보기를 갱신하는 라이브 코드 에디터 예제입니다. `기본 카드`·`카운터`·`애니메이션` 예제를 불러올 수 있고, 현재 탭 코드 복사, 미리보기 새 창 열기, 초기화를 지원합니다. 공부용으로 남겨두거나, 필요 없으면 에디터와 목차 항목을 삭제하면 됩니다.
+- 목차는 스크롤 위치에 따라 현재 섹션을 자동으로 강조합니다.
+- 프로젝트 상세 페이지는 `pages/project.html`을 복사해 사용합니다. 미리보기 갤러리, 사용 기술, 핵심 기능, 회고, 링크 섹션이 포함되어 있습니다.
 
 ## 커스터마이징
 
