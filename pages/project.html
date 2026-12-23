@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로젝트 이름 | 효무엘</title>
+    <meta name="description" content="프로젝트의 목적과 구현 과정, 결과를 정리한 상세 페이지입니다.">
+    <meta name="author" content="효무엘">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://github.hyomuel.com/pages/project.html">
+    <meta property="og:title" content="프로젝트 이름 | 효무엘">
+    <meta property="og:description" content="프로젝트의 목적과 구현 과정, 결과를 정리한 상세 페이지입니다.">
+    <meta property="og:image" content="https://github.hyomuel.com/image.png">
+    <meta property="og:locale" content="ko_KR">
+
+    <meta name="theme-color" content="#F2EDE3">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://github.hyomuel.com/pages/project.html">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../image.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../image.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../image.png">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+    <!-- 헤더: 다른 페이지에서도 같은 모양을 유지합니다. -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header__inner">
+            <a href="../index.html" class="brand" aria-label="효무엘 — 홈으로">
+                <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d="M50 0C53 30 70 47 100 50 70 53 53 70 50 100 47 70 30 53 0 50 30 47 47 30 50 0Z"/>
+                </svg>
+                <span class="brand__name">효무엘</span>
+                <span class="brand__tag">/ portfolio</span>
+            </a>
+
+            <nav class="nav" id="primaryNav" aria-label="메인 네비게이션">
+                <ul class="nav__list">
+                    <li><a class="nav__link" href="../index.html#about"><span class="nav__num">01</span>소개</a></li>
+                    <li><a class="nav__link" href="../index.html#work"><span class="nav__num">02</span>작업</a></li>
+                    <li><a class="nav__link" href="../index.html#contact"><span class="nav__num">03</span>연락처</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__actions">
+                <a href="../index.html#contact" class="btn btn--ink btn--sm header__cta">연락하기 <span aria-hidden="true">↗</span></a>
+                <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- 프로젝트 히어로: 프로젝트 이름과 핵심 정보 -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero__inner">
+                    <span class="eyebrow reveal"><span class="eyebrow__num">01</span> Project / Detail</span>
+                    <h1 class="page-hero__title reveal">프로젝트 <span class="serif accent">이름</span></h1>
+                    <p class="page-hero__lead reveal">
+                        프로젝트의 목적과 구현 과정, 결과를 정리하는 상세 페이지 템플릿입니다.
+                        실제 프로젝트에 맞게 제목과 내용을 바꿔 사용하세요.
+                    </p>
+                    <ul class="page-meta reveal" aria-label="프로젝트 정보">
+                        <li class="page-meta__item"><i class="far fa-calendar" aria-hidden="true"></i><time datetime="2026-12">2026. 12</time></li>
+                        <li class="page-meta__item"><i class="far fa-user" aria-hidden="true"></i>개인 프로젝트</li>
+                        <li class="page-meta__item"><i class="far fa-folder" aria-hidden="true"></i>Web App</li>
+                        <li class="page-meta__item"><i class="far fa-clock" aria-hidden="true"></i>약 4주</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 본문: 왼쪽 내용, 오른쪽 목차 -->
+        <section class="page-body">
+            <div class="container page-layout">
+                <article class="prose">
+                    <h2 id="overview">프로젝트 소개</h2>
+                    <p>
+                        이 프로젝트를 만든 이유와 해결하려고 했던 문제를 적습니다.
+                        어떤 사용자를 위해, 어떤 기능이 필요했는지 간단히 정리하면 좋습니다.
+                    </p>
+                    <div class="callout">
+                        <strong>한 줄 요약:</strong> 프로젝트의 핵심 목표와 결과를 한 문장으로 적어 주세요.
+                    </div>
+
+                    <h2 id="preview">미리보기</h2>
+                    <p>대표 화면과 주요 기능 스크린샷을 넣는 영역입니다. 이미지 파일로 교체해 사용하세요.</p>
+                    <div class="gallery">
+                        <figure class="gallery__item">
+                            <div class="gallery__placeholder" aria-hidden="true">
+                                <i class="far fa-image"></i>
+                                <span>대표 스크린샷</span>
+                            </div>
+                            <figcaption class="gallery__caption">메인 화면 — 서비스의 첫인상을 보여주는 이미지</figcaption>
+                        </figure>
+                        <figure class="gallery__item">
+                            <div class="gallery__placeholder" aria-hidden="true">
+                                <i class="far fa-image"></i>
+                                <span>스크린샷 2</span>
+                            </div>
+                            <figcaption class="gallery__caption">주요 기능 화면 — 어떤 동작을 하는지 설명</figcaption>
+                        </figure>
+                        <figure class="gallery__item">
+                            <div class="gallery__placeholder" aria-hidden="true">
+                                <i class="far fa-image"></i>
+                                <span>스크린샷 3</span>
+                            </div>
+                            <figcaption class="gallery__caption">결과 화면 — 구현 결과나 사용 예시</figcaption>
+                        </figure>
+                    </div>
+
+                    <h2 id="tech">사용한 기술</h2>
+                    <p>프로젝트에 사용한 기술과 선택한 이유를 함께 적으면 나중에 복습하기 좋습니다.</p>
+                    <ul class="tech-list">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>GitHub Pages</li>
+                    </ul>
+
+                    <h2 id="features">핵심 기능</h2>
+                    <ul>
+                        <li><strong>기능 1:</strong> 사용자가 할 수 있는 일과 동작 방식을 설명합니다.</li>
+                        <li><strong>기능 2:</strong> 구현하면서 신경 쓴 부분이나 개선한 점을 적습니다.</li>
+                        <li><strong>기능 3:</strong> 결과적으로 얻은 효과나 사용자 경험을 정리합니다.</li>
+                    </ul>
+
+                    <h2 id="review">배운 점과 회고</h2>
+                    <blockquote>
+                        만들면서 가장 크게 배운 점이나 인상 깊었던 문제 해결 경험을 적어 보세요.
+                    </blockquote>
+                    <p>
+                        잘된 점, 아쉬웠던 점, 다음에 개선하고 싶은 점을 솔직하게 남기면
+                        같은 실수를 줄이고 성장 과정을 기록할 수 있습니다.
+                    </p>
+                    <div class="callout">
+                        <strong>다음에 해볼 것:</strong> 추가하고 싶은 기능이나 리팩터링 아이디어를 적어 주세요.
+                    </div>
+
+                    <h2 id="links">링크</h2>
+                    <div class="project-actions">
+                        <a class="btn btn--ink" href="#" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                        <a class="btn btn--ghost" href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                    </div>
+
+                    <!-- 이전/다음 페이지 링크: 필요 없으면 삭제 -->
+                    <nav class="page-nav" aria-label="페이지 이동">
+                        <a class="page-nav__link" href="template.html">
+                            <span class="page-nav__label">← 이전</span>
+                            <span class="page-nav__title">페이지 템플릿</span>
+                        </a>
+                        <a class="page-nav__link page-nav__link--next" href="../index.html#work">
+                            <span class="page-nav__label">다음 →</span>
+                            <span class="page-nav__title">작업 살펴보기</span>
+                        </a>
+                    </nav>
+                </article>
+
+                <!-- 목차 -->
+                <aside class="page-aside" aria-label="목차">
+                    <nav class="toc">
+                        <p class="toc__title">On this page</p>
+                        <ul class="toc__list">
+                            <li><a href="#overview">프로젝트 소개</a></li>
+                            <li><a href="#preview">미리보기</a></li>
+                            <li><a href="#tech">사용한 기술</a></li>
+                            <li><a href="#features">핵심 기능</a></li>
+                            <li><a href="#review">배운 점과 회고</a></li>
+                            <li><a href="#links">링크</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <a href="../index.html" class="brand" aria-label="효무엘 — 홈으로">
+                        <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true">
+                            <path d="M50 0C53 30 70 47 100 50 70 53 53 70 50 100 47 70 30 53 0 50 30 47 47 30 50 0Z"/>
+                        </svg>
+                        <span class="brand__name">효무엘</span>
+                    </a>
+                    <p class="footer__tagline">미래로 걸어나가는 개발자가 되자.</p>
+                </div>
+                <div class="socials">
+                    <a href="https://github.com/hyomuel" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://linkedin.com/in/hyomuel" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://twitter.com/hyomuel" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="mailto:help@hyomuel.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span id="year">2025</span> 효무엘. All rights reserved.</p>
+                <a href="#top" class="footer__top-link">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

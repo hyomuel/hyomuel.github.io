@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학습 허브 | 효무엘</title>
+    <meta name="description" content="공부할 코딩 언어를 선택하고 8주 학습 로드맵과 결과물을 확인하는 학습 허브입니다.">
+    <meta name="author" content="효무엘">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.hyomuel.com/pages/study.html">
+    <meta property="og:title" content="학습 허브 | 효무엘">
+    <meta property="og:description" content="공부할 코딩 언어를 선택하고 8주 학습 로드맵과 결과물을 확인하는 학습 허브입니다.">
+    <meta property="og:image" content="https://github.hyomuel.com/image.png">
+    <meta property="og:locale" content="ko_KR">
+
+    <meta name="theme-color" content="#F2EDE3">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://github.hyomuel.com/pages/study.html">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../image.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../image.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../image.png">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+    <!-- 헤더 -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header__inner">
+            <a href="../index.html" class="brand" aria-label="효무엘 — 홈으로">
+                <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d="M50 0C53 30 70 47 100 50 70 53 53 70 50 100 47 70 30 53 0 50 30 47 47 30 50 0Z"/>
+                </svg>
+                <span class="brand__name">효무엘</span>
+                <span class="brand__tag">/ study</span>
+            </a>
+
+            <nav class="nav" id="primaryNav" aria-label="메인 네비게이션">
+                <ul class="nav__list">
+                    <li><a class="nav__link" href="../index.html#about"><span class="nav__num">01</span>소개</a></li>
+                    <li><a class="nav__link" href="../index.html#work"><span class="nav__num">02</span>작업</a></li>
+                    <li><a class="nav__link" href="../index.html#contact"><span class="nav__num">03</span>연락처</a></li>
+                    <li><a class="nav__link is-active" href="study.html" aria-current="page"><span class="nav__num">04</span>학습</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__actions">
+                <a href="../index.html#contact" class="btn btn--ink btn--sm header__cta">연락하기 <span aria-hidden="true">↗</span></a>
+                <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- 학습 허브 히어로 -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero__inner">
+                    <span class="eyebrow reveal"><span class="eyebrow__num">00</span> Study / Hub</span>
+                    <h1 class="page-hero__title reveal">어떤 언어로 <span class="serif accent">시작</span>할까요?</h1>
+                    <p class="page-hero__lead reveal">
+                        공부하고 싶은 언어를 고르면 8주 로드맵과 주차별 결과물을 보여드립니다.
+                        지금 마음에 드는 언어를 선택하고, 언제든 다시 바꿔보세요.
+                    </p>
+                    <ul class="page-meta reveal" aria-label="학습 허브 정보">
+                        <li class="page-meta__item"><i class="fas fa-code" aria-hidden="true"></i>4개 트랙</li>
+                        <li class="page-meta__item"><i class="far fa-calendar" aria-hidden="true"></i>8주 로드맵</li>
+                        <li class="page-meta__item"><i class="fas fa-save" aria-hidden="true"></i>선택 자동 저장</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 학습 허브 본문 -->
+        <section class="page-body study-body" id="studyHub">
+            <div class="container study-shell">
+                <!-- 01. 언어 선택 -->
+                <section class="study-picker" aria-labelledby="pickerTitle">
+                    <div class="study-section-head">
+                        <div>
+                            <p class="study-kicker">01 / Choose</p>
+                            <h2 id="pickerTitle">공부할 언어 선택</h2>
+                        </div>
+                        <p class="study-section-desc">
+                            하나를 골라도 좋고, 여러 언어를 번갈아 봐도 좋습니다. 선택한 트랙의 로드맵이 아래에 바로 표시됩니다.
+                        </p>
+                    </div>
+
+                    <div class="language-grid" role="group" aria-label="공부할 언어">
+                        <button class="language-card" type="button" data-language="web" aria-pressed="true">
+                            <span class="language-card__code">WEB</span>
+                            <span class="language-card__name">웹 기초</span>
+                            <span class="language-card__desc">HTML, CSS, JavaScript로 화면을 직접 만들며 배웁니다.</span>
+                            <span class="language-card__meta">입문 · 8주</span>
+                            <span class="language-card__check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="python" aria-pressed="false">
+                            <span class="language-card__code">PY</span>
+                            <span class="language-card__name">Python</span>
+                            <span class="language-card__desc">문법이 간결해서 처음 프로그래밍을 배우기 좋은 언어입니다.</span>
+                            <span class="language-card__meta">입문 · 8주</span>
+                            <span class="language-card__check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="java" aria-pressed="false">
+                            <span class="language-card__code">JAVA</span>
+                            <span class="language-card__name">Java</span>
+                            <span class="language-card__desc">객체지향 프로그래밍과 탄탄한 기본기를 익힙니다.</span>
+                            <span class="language-card__meta">입문 · 8주</span>
+                            <span class="language-card__check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                        </button>
+
+                        <button class="language-card" type="button" data-language="c" aria-pressed="false">
+                            <span class="language-card__code">C</span>
+                            <span class="language-card__name">C</span>
+                            <span class="language-card__desc">메모리와 포인터까지 컴퓨터의 동작 원리를 깊게 배웁니다.</span>
+                            <span class="language-card__meta">입문 · 8주</span>
+                            <span class="language-card__check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                        </button>
+                    </div>
+
+                    <p class="study-picker__status" id="languageStatus" role="status" aria-live="polite">
+                        선택한 언어는 이 브라우저에 자동 저장됩니다.
+                    </p>
+                </section>
+
+                <!-- 02. 선택한 언어의 로드맵 -->
+                <section class="study-roadmap" id="roadmapPanel" aria-labelledby="roadmapTitle">
+                    <div class="study-roadmap__head">
+                        <div>
+                            <p class="study-kicker">02 / Roadmap</p>
+                            <h2 class="study-roadmap__title" id="roadmapTitle">웹 기초 로드맵</h2>
+                            <p class="study-roadmap__desc" id="roadmapDesc">
+                                HTML, CSS, JavaScript로 화면을 직접 만들며 배웁니다.
+                            </p>
+                        </div>
+                        <div class="study-tags" id="roadmapTags" aria-label="트랙 정보"></div>
+                    </div>
+
+                    <ol class="study-weeks" id="roadmapList"></ol>
+                    <noscript>
+                        <p class="study-noscript">로드맵을 보려면 JavaScript를 활성화해 주세요.</p>
+                    </noscript>
+                </section>
+
+                <!-- 03. 학습 도구 -->
+                <section class="study-next-section" aria-labelledby="nextTitle">
+                    <div class="study-section-head">
+                        <div>
+                            <p class="study-kicker">03 / Start</p>
+                            <h2 id="nextTitle">준비가 되었다면</h2>
+                        </div>
+                        <p class="study-section-desc">
+                            개념을 정리하고, 직접 코드를 고쳐보고, 프로젝트로 남겨보세요.
+                        </p>
+                    </div>
+
+                    <nav class="page-nav study-next" aria-label="학습 도구">
+                        <a class="page-nav__link" href="template.html">
+                            <span class="page-nav__label">Template / Lesson</span>
+                            <span class="page-nav__title">개념·실습 페이지 템플릿</span>
+                            <span class="study-next__desc">라이브 코드 에디터로 개념을 바로 실험합니다.</span>
+                        </a>
+                        <a class="page-nav__link" href="project.html">
+                            <span class="page-nav__label">Template / Project</span>
+                            <span class="page-nav__title">프로젝트 상세 템플릿</span>
+                            <span class="study-next__desc">만든 결과물을 스크린샷과 회고로 정리합니다.</span>
+                        </a>
+                    </nav>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <a href="../index.html" class="brand" aria-label="효무엘 — 홈으로">
+                        <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true">
+                            <path d="M50 0C53 30 70 47 100 50 70 53 53 70 50 100 47 70 30 53 0 50 30 47 47 30 50 0Z"/>
+                        </svg>
+                        <span class="brand__name">효무엘</span>
+                    </a>
+                    <p class="footer__tagline">미래로 걸어나가는 개발자가 되자.</p>
+                </div>
+                <div class="socials">
+                    <a href="https://github.com/hyomuel" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://linkedin.com/in/hyomuel" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://twitter.com/hyomuel" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="mailto:help@hyomuel.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span id="year">2025</span> 효무엘. All rights reserved.</p>
+                <a href="#top" class="footer__top-link">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>
