@@ -160,7 +160,9 @@
 
     function setActiveNav(id) {
         navLinks.forEach(function (link) {
-            link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+            var href = link.getAttribute('href') || '';
+            if (href.charAt(0) !== '#') return;
+            link.classList.toggle('is-active', href === '#' + id);
         });
     }
 
@@ -761,5 +763,181 @@ orb.addEventListener('click', function () {
         }
 
         renderLivePreview();
+    }
+
+    /* ---------- 학습 허브 ---------- */
+
+    var studyHub = document.getElementById('studyHub');
+
+    if (studyHub) {
+        var studyStorageKey = 'hyomuel-study-language';
+        var languageCards = studyHub.querySelectorAll('.language-card');
+        var languageStatus = document.getElementById('languageStatus');
+        var roadmapTitle = document.getElementById('roadmapTitle');
+        var roadmapDesc = document.getElementById('roadmapDesc');
+        var roadmapTags = document.getElementById('roadmapTags');
+        var roadmapList = document.getElementById('roadmapList');
+
+        var studyTracks = {
+            web: {
+                name: '웹 기초',
+                title: 'HTML · CSS · JavaScript',
+                desc: '브라우저에서 바로 결과를 보며 웹 페이지를 만들고 배포까지 경험하는 8주 코스입니다.',
+                tags: ['HTML', 'CSS', 'JavaScript', '배포'],
+                weeks: [
+                    { title: 'HTML 구조와 시맨틱', desc: '태그, 문서 구조, 접근성 기초를 익히고 의미 있는 마크업을 작성합니다.', output: '프로필 카드 페이지' },
+                    { title: 'CSS 레이아웃', desc: '선택자와 박스 모델, Flexbox와 Grid로 반응형 레이아웃을 만듭니다.', output: '반응형 프로필 카드' },
+                    { title: 'JavaScript 기초', desc: '변수, 조건문, 함수, 배열을 활용해 간단한 로직을 작성합니다.', output: '카운터 · 계산기' },
+                    { title: 'DOM과 이벤트', desc: '요소를 선택하고 이벤트를 처리하며 화면 상태를 바꾸는 방법을 배웁니다.', output: '투두 리스트' },
+                    { title: '비동기와 API', desc: 'fetch와 Promise, JSON을 다루며 외부 데이터를 화면에 표시합니다.', output: '날씨 · 검색 앱' },
+                    { title: 'Git과 배포', desc: '커밋과 브랜치를 사용하고 GitHub Pages로 사이트를 배포합니다.', output: '첫 배포 링크' },
+                    { title: '미니 프로젝트', desc: '기획부터 구현까지 직접 하나의 페이지를 완성합니다.', output: '프로젝트 상세 페이지 1개' },
+                    { title: '리팩터링과 회고', desc: '코드를 정리하고 성능을 점검하며 배운 점을 기록합니다.', output: '포트폴리오에 연결' }
+                ]
+            },
+            python: {
+                name: 'Python',
+                title: 'Python 프로그래밍',
+                desc: '문법이 간결한 Python으로 기본기를 다지고 자동화 스크립트까지 만들어 보는 8주 코스입니다.',
+                tags: ['Python', '자동화', 'API', 'CLI'],
+                weeks: [
+                    { title: '환경과 기본 문법', desc: '설치, 변수, 입출력, 자료형을 익히고 첫 프로그램을 실행합니다.', output: '간단한 계산기' },
+                    { title: '조건문과 반복문', desc: 'if, for, while과 들여쓰기 규칙을 활용해 흐름을 제어합니다.', output: '숫자 맞히기 게임' },
+                    { title: '함수와 모듈', desc: '함수를 설계하고 모듈을 불러와 코드를 재사용합니다.', output: '단위 변환기' },
+                    { title: '리스트 · 딕셔너리', desc: '컬렉션을 다루고 컴프리헨션으로 데이터를 가공합니다.', output: '할 일 관리 CLI' },
+                    { title: '파일과 예외 처리', desc: '파일을 읽고 쓰며 try/except로 오류를 안전하게 처리합니다.', output: '메모장 저장 프로그램' },
+                    { title: '라이브러리 활용', desc: 'pip로 패키지를 설치하고 requests와 JSON으로 API를 다룹니다.', output: '공공 API 조회 스크립트' },
+                    { title: '미니 프로젝트', desc: '문제를 정의하고 직접 자동화 스크립트를 완성합니다.', output: '자동화 스크립트 1개' },
+                    { title: '리팩터링과 회고', desc: '테스트와 코드 정리, README 작성을 통해 결과물을 다듬습니다.', output: 'GitHub에 정리해 공유' }
+                ]
+            },
+            java: {
+                name: 'Java',
+                title: 'Java 객체지향',
+                desc: '클래스와 객체지향 개념을 차근차근 익히며 콘솔 애플리케이션을 완성하는 8주 코스입니다.',
+                tags: ['Java', '객체지향', '컬렉션', 'CLI'],
+                weeks: [
+                    { title: '개발 환경과 기본 문법', desc: 'JDK를 설치하고 클래스, 변수, 입출력의 기본을 익힙니다.', output: '콘솔 계산기' },
+                    { title: '조건문과 반복문', desc: 'if, switch, for, while로 프로그램의 흐름을 제어합니다.', output: '숫자 맞히기 게임' },
+                    { title: '메서드와 클래스', desc: '메서드 분리, 객체, 생성자를 이해하고 직접 설계합니다.', output: '은행 계좌 모델' },
+                    { title: '배열과 컬렉션', desc: '배열과 ArrayList, Map을 활용해 데이터를 관리합니다.', output: '학생 성적 관리' },
+                    { title: '상속과 인터페이스', desc: '다형성, 추상 클래스, 인터페이스의 역할을 배웁니다.', output: '도형 넓이 계산기' },
+                    { title: '예외 처리와 파일 입출력', desc: 'try/catch와 Stream으로 오류를 처리하고 파일에 저장합니다.', output: '메모 저장 프로그램' },
+                    { title: '미니 프로젝트', desc: '객체 설계부터 구현까지 콘솔 앱을 직접 완성합니다.', output: '콘솔 앱 1개' },
+                    { title: '리팩터링과 회고', desc: '코드를 정리하고 테스트와 README로 결과물을 마무리합니다.', output: 'GitHub에 정리해 공유' }
+                ]
+            },
+            c: {
+                name: 'C',
+                title: 'C 언어 기초',
+                desc: '메모리와 포인터의 기본 개념을 이해하며 절차지향 프로그래밍을 익히는 8주 코스입니다.',
+                tags: ['C', '포인터', '메모리', 'CLI'],
+                weeks: [
+                    { title: '개발 환경과 기본 문법', desc: '컴파일러를 설정하고 main, 변수, printf의 기본을 익힙니다.', output: '콘솔 계산기' },
+                    { title: '조건문과 반복문', desc: 'if, switch, for, while로 반복과 분기를 구현합니다.', output: '숫자 맞히기 게임' },
+                    { title: '함수와 포인터 기초', desc: '함수를 분리하고 주소와 포인터의 개념을 이해합니다.', output: '값 교환 프로그램' },
+                    { title: '배열과 문자열', desc: '배열을 순회하고 문자열을 직접 처리합니다.', output: '단어 개수 세기' },
+                    { title: '구조체와 파일 입출력', desc: 'struct와 fopen/fprintf로 데이터를 구조화해 저장합니다.', output: '성적 저장 프로그램' },
+                    { title: '동적 메모리와 연결 리스트', desc: 'malloc/free와 노드 구조로 연결 리스트를 구현합니다.', output: '간단한 주소록' },
+                    { title: '미니 프로젝트', desc: '요구사항을 정리하고 C 콘솔 앱을 직접 완성합니다.', output: 'C 콘솔 앱 1개' },
+                    { title: '리팩터링과 회고', desc: '메모리를 점검하고 코드 정리와 README로 마무리합니다.', output: 'GitHub에 정리해 공유' }
+                ]
+            }
+        };
+
+        var getStoredTrack = function () {
+            try {
+                var saved = window.localStorage.getItem(studyStorageKey);
+                return saved && studyTracks[saved] ? saved : null;
+            } catch (error) {
+                return null;
+            }
+        };
+
+        var saveTrack = function (key) {
+            try {
+                window.localStorage.setItem(studyStorageKey, key);
+            } catch (error) {
+                /* 저장이 막힌 환경에서도 선택은 동작해야 합니다. */
+            }
+        };
+
+        var renderTrack = function (key, announce) {
+            var track = studyTracks[key] || studyTracks.web;
+            var resolvedKey = studyTracks[key] ? key : 'web';
+
+            languageCards.forEach(function (card) {
+                var isSelected = card.getAttribute('data-language') === resolvedKey;
+                card.classList.toggle('is-active', isSelected);
+                card.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            });
+
+            if (roadmapTitle) roadmapTitle.textContent = track.title;
+            if (roadmapDesc) roadmapDesc.textContent = track.desc;
+
+            if (roadmapTags) {
+                roadmapTags.textContent = '';
+                track.tags.forEach(function (tag) {
+                    var tagEl = document.createElement('span');
+                    tagEl.className = 'study-tag';
+                    tagEl.textContent = tag;
+                    roadmapTags.appendChild(tagEl);
+                });
+            }
+
+            if (roadmapList) {
+                roadmapList.textContent = '';
+                track.weeks.forEach(function (week, index) {
+                    var item = document.createElement('li');
+                    item.className = 'study-week';
+
+                    var num = document.createElement('span');
+                    num.className = 'study-week__num';
+                    num.textContent = ('0' + (index + 1)).slice(-2);
+
+                    var body = document.createElement('div');
+                    body.className = 'study-week__body';
+
+                    var title = document.createElement('h3');
+                    title.className = 'study-week__title';
+                    title.textContent = week.title;
+
+                    var desc = document.createElement('p');
+                    desc.className = 'study-week__desc';
+                    desc.textContent = week.desc;
+
+                    var output = document.createElement('span');
+                    output.className = 'study-week__output';
+                    output.textContent = week.output;
+
+                    body.appendChild(title);
+                    body.appendChild(desc);
+                    body.appendChild(output);
+                    item.appendChild(num);
+                    item.appendChild(body);
+                    roadmapList.appendChild(item);
+                });
+            }
+
+            if (announce && languageStatus) {
+                languageStatus.textContent = track.name + ' 트랙을 선택했습니다. 8주 로드맵을 아래에 표시합니다.';
+            }
+        };
+
+        languageCards.forEach(function (card) {
+            card.addEventListener('click', function () {
+                var key = card.getAttribute('data-language');
+                if (!studyTracks[key]) return;
+                saveTrack(key);
+                renderTrack(key, true);
+            });
+        });
+
+        var initialTrack = getStoredTrack() || 'web';
+        renderTrack(initialTrack, false);
+
+        if (languageStatus) {
+            languageStatus.textContent = '현재 ' + studyTracks[initialTrack].name + ' 트랙 · 선택은 이 브라우저에 자동 저장됩니다.';
+        }
     }
 })();
