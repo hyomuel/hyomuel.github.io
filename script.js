@@ -302,6 +302,10 @@
             new FormData(form).forEach(function (value, key) {
                 data[key] = value;
             });
+            var replyToField = form.querySelector('input[name="_replyto"]');
+            if (replyToField) {
+                replyToField.value = data.email || '';
+            }
 
             var firstInvalid = null;
 
