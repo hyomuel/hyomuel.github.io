@@ -611,6 +611,776 @@ orb.addEventListener('click', function () {
             }
         };
 
+        var webTasks = {
+            1: {
+                title: '시맨틱 프로필 카드',
+                prompt: 'header, main, section, footer를 사용해 자기소개 카드를 완성하세요. 이름과 한 줄 소개, 관심 분야 목록을 넣어 보세요.',
+                hint: 'section 안에 h2 제목과 p 설명을 넣고, ul로 관심 분야를 나열해 보세요. 카드 바깥은 header와 footer로 감싸면 구조가 명확해집니다.',
+                starter: {
+                    html: `<div class="card">
+  <header>
+    <h1>홍길동</h1>
+    <p>예비 웹 개발자</p>
+  </header>
+  <main>
+    <!-- TODO: section으로 자기소개와 관심 분야를 작성하세요 -->
+  </main>
+  <footer>
+    <p>© 2026 홍길동</p>
+  </footer>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.card {
+  width: min(360px, 86vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 8px 8px 0 #ff5a1f;
+}
+
+h1 { margin: 0 0 4px; }
+header p { margin: 0 0 16px; color: #6f6a5e; }
+h2 { margin: 16px 0 6px; font-size: 1rem; }
+p, li { line-height: 1.6; }
+footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 0.8rem; color: #6f6a5e; }`,
+                    js: ''
+                },
+                solution: {
+                    html: `<div class="card">
+  <header>
+    <h1>홍길동</h1>
+    <p>예비 웹 개발자</p>
+  </header>
+  <main>
+    <section>
+      <h2>소개</h2>
+      <p>사용자에게 닿는 웹을 만들고 싶어 공부를 시작했습니다.</p>
+    </section>
+    <section>
+      <h2>관심 분야</h2>
+      <ul>
+        <li>HTML · CSS</li>
+        <li>JavaScript</li>
+        <li>접근성</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 홍길동</p>
+  </footer>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.card {
+  width: min(360px, 86vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 8px 8px 0 #ff5a1f;
+}
+
+h1 { margin: 0 0 4px; }
+header p { margin: 0 0 16px; color: #6f6a5e; }
+h2 { margin: 16px 0 6px; font-size: 1rem; }
+p, li { line-height: 1.6; }
+footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 0.8rem; color: #6f6a5e; }`,
+                    js: ''
+                }
+            },
+            2: {
+                title: 'Flexbox 프로필 카드',
+                prompt: '프로필 카드 3개를 Flexbox로 가로 배치하고, 화면이 좁아지면 세로로 쌓이도록 flex-wrap을 적용하세요.',
+                hint: '부모 .cards에 display: flex; gap: 16px; flex-wrap: wrap;을 주고, 카드에 flex: 1 1 180px;을 주면 반응형으로 정렬됩니다.',
+                starter: {
+                    html: `<div class="cards">
+  <article class="card">
+    <h2>HTML</h2>
+    <p>구조를 만듭니다.</p>
+  </article>
+  <article class="card">
+    <h2>CSS</h2>
+    <p>스타일을 입힙니다.</p>
+  </article>
+  <article class="card">
+    <h2>JS</h2>
+    <p>동작을 더합니다.</p>
+  </article>
+</div>`,
+                    css: `body {
+  margin: 0;
+  padding: 32px;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.cards {
+  /* TODO: Flexbox로 가로 배치하세요 */
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid #13120f;
+  border-radius: 16px;
+  background: #fff;
+}`,
+                    js: ''
+                },
+                solution: {
+                    html: `<div class="cards">
+  <article class="card">
+    <h2>HTML</h2>
+    <p>구조를 만듭니다.</p>
+  </article>
+  <article class="card">
+    <h2>CSS</h2>
+    <p>스타일을 입힙니다.</p>
+  </article>
+  <article class="card">
+    <h2>JS</h2>
+    <p>동작을 더합니다.</p>
+  </article>
+</div>`,
+                    css: `body {
+  margin: 0;
+  padding: 32px;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card {
+  flex: 1 1 180px;
+  padding: 20px;
+  border: 1px solid #13120f;
+  border-radius: 16px;
+  background: #fff;
+}`,
+                    js: ''
+                }
+            },
+            3: {
+                title: '카운터 만들기',
+                prompt: '버튼을 누르면 숫자가 1씩 늘고 줄어드는 카운터를 완성하세요. 초기화 버튼은 0으로 되돌립니다.',
+                hint: 'let count = 0으로 상태를 만들고, 버튼마다 addEventListener를 붙여 count를 바꾼 뒤 화면의 숫자를 갱신하세요.',
+                starter: {
+                    html: `<div class="counter">
+  <p class="label">오늘 클릭한 횟수</p>
+  <strong id="count">0</strong>
+  <div class="actions">
+    <button id="minus" type="button">-1</button>
+    <button id="plus" type="button">+1</button>
+    <button id="reset" type="button">초기화</button>
+  </div>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #13120f;
+  color: #f2ede3;
+}
+
+.counter {
+  padding: 28px;
+  border: 1px solid #f2ede3;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.label { margin: 0 0 8px; font-size: 0.85rem; color: #bdb6a8; }
+#count { font-size: 3.5rem; line-height: 1; color: #ff5a1f; }
+.actions { display: flex; gap: 8px; margin-top: 20px; }
+button { padding: 10px 14px; border: 0; border-radius: 999px; background: #f2ede3; color: #13120f; cursor: pointer; }
+button:hover { background: #ff5a1f; }`,
+                    js: `// TODO: count 변수와 update 함수를 만들고 버튼 이벤트를 연결하세요.`
+                },
+                solution: {
+                    html: `<div class="counter">
+  <p class="label">오늘 클릭한 횟수</p>
+  <strong id="count">0</strong>
+  <div class="actions">
+    <button id="minus" type="button">-1</button>
+    <button id="plus" type="button">+1</button>
+    <button id="reset" type="button">초기화</button>
+  </div>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #13120f;
+  color: #f2ede3;
+}
+
+.counter {
+  padding: 28px;
+  border: 1px solid #f2ede3;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.label { margin: 0 0 8px; font-size: 0.85rem; color: #bdb6a8; }
+#count { font-size: 3.5rem; line-height: 1; color: #ff5a1f; }
+.actions { display: flex; gap: 8px; margin-top: 20px; }
+button { padding: 10px 14px; border: 0; border-radius: 999px; background: #f2ede3; color: #13120f; cursor: pointer; }
+button:hover { background: #ff5a1f; }`,
+                    js: `let count = 0;
+const output = document.getElementById('count');
+
+function update() {
+  output.textContent = count;
+}
+
+document.getElementById('plus').addEventListener('click', function () {
+  count += 1;
+  update();
+});
+
+document.getElementById('minus').addEventListener('click', function () {
+  count -= 1;
+  update();
+});
+
+document.getElementById('reset').addEventListener('click', function () {
+  count = 0;
+  update();
+});`
+                }
+            },
+            4: {
+                title: '투두 리스트',
+                prompt: '입력한 할 일을 목록에 추가하고, 항목을 클릭하면 완료 표시가 되도록 만들어 보세요.',
+                hint: 'form의 submit 이벤트에서 input.value를 확인하고, createElement("li")로 항목을 만든 뒤 ul에 appendChild하세요. li 클릭 시 classList.toggle("done")을 사용합니다.',
+                starter: {
+                    html: `<div class="todo">
+  <h1>할 일</h1>
+  <form id="form">
+    <input id="input" placeholder="할 일을 입력하세요" autocomplete="off">
+    <button type="submit">추가</button>
+  </form>
+  <ul id="list"></ul>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.todo {
+  width: min(380px, 86vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+}
+
+h1 { margin-top: 0; font-size: 1.3rem; }
+form { display: flex; gap: 8px; }
+input { flex: 1; padding: 10px; border: 1px solid #13120f; border-radius: 10px; }
+button { padding: 10px 14px; border: 0; border-radius: 10px; background: #13120f; color: #f2ede3; cursor: pointer; }
+ul { padding: 0; margin: 16px 0 0; list-style: none; }
+li { padding: 10px 12px; margin-bottom: 8px; border: 1px solid #ddd; border-radius: 10px; cursor: pointer; }
+li.done { text-decoration: line-through; color: #6f6a5e; background: #f2ede3; }`,
+                    js: `const form = document.getElementById('form');
+const input = document.getElementById('input');
+const list = document.getElementById('list');
+
+// TODO: submit 이벤트로 할 일을 추가하고, 클릭하면 완료 표시를 토글하세요.`
+                },
+                solution: {
+                    html: `<div class="todo">
+  <h1>할 일</h1>
+  <form id="form">
+    <input id="input" placeholder="할 일을 입력하세요" autocomplete="off">
+    <button type="submit">추가</button>
+  </form>
+  <ul id="list"></ul>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.todo {
+  width: min(380px, 86vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+}
+
+h1 { margin-top: 0; font-size: 1.3rem; }
+form { display: flex; gap: 8px; }
+input { flex: 1; padding: 10px; border: 1px solid #13120f; border-radius: 10px; }
+button { padding: 10px 14px; border: 0; border-radius: 10px; background: #13120f; color: #f2ede3; cursor: pointer; }
+ul { padding: 0; margin: 16px 0 0; list-style: none; }
+li { padding: 10px 12px; margin-bottom: 8px; border: 1px solid #ddd; border-radius: 10px; cursor: pointer; }
+li.done { text-decoration: line-through; color: #6f6a5e; background: #f2ede3; }`,
+                    js: `const form = document.getElementById('form');
+const input = document.getElementById('input');
+const list = document.getElementById('list');
+
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+
+  const item = document.createElement('li');
+  item.textContent = text;
+  item.addEventListener('click', function () {
+    item.classList.toggle('done');
+  });
+
+  list.appendChild(item);
+  input.value = '';
+  input.focus();
+});`
+                }
+            },
+            5: {
+                title: 'Promise로 날씨 카드 불러오기',
+                prompt: '가짜 API 함수 fetchWeather가 반환하는 Promise를 사용해 날씨 정보를 화면에 표시하세요. 로딩 중 문구도 보여 주세요.',
+                hint: '로딩 문구를 먼저 넣고, fetchWeather().then(function (data) { ... })에서 결과를 화면에 그리세요. .catch로 실패 상황도 처리해 보세요.',
+                starter: {
+                    html: `<div class="weather">
+  <h1>오늘의 날씨</h1>
+  <p id="status">불러오는 중...</p>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.weather {
+  width: min(340px, 86vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+
+h1 { margin-top: 0; font-size: 1.2rem; }
+#status { margin: 0; font-size: 1.1rem; color: #ff5a1f; font-weight: 700; }`,
+                    js: `function fetchWeather() {
+  return new Promise(function (resolve) {
+    setTimeout(function () {
+      resolve({ city: '서울', temp: 21, sky: '맑음' });
+    }, 800);
+  });
+}
+
+// TODO: fetchWeather()를 호출해 #status에 결과를 표시하세요.`
+                },
+                solution: {
+                    html: `<div class="weather">
+  <h1>오늘의 날씨</h1>
+  <p id="status">불러오는 중...</p>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.weather {
+  width: min(340px, 86vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+
+h1 { margin-top: 0; font-size: 1.2rem; }
+#status { margin: 0; font-size: 1.1rem; color: #ff5a1f; font-weight: 700; }`,
+                    js: `function fetchWeather() {
+  return new Promise(function (resolve) {
+    setTimeout(function () {
+      resolve({ city: '서울', temp: 21, sky: '맑음' });
+    }, 800);
+  });
+}
+
+const status = document.getElementById('status');
+status.textContent = '불러오는 중...';
+
+fetchWeather()
+  .then(function (data) {
+    status.textContent = data.city + ' · ' + data.temp + '°C · ' + data.sky;
+  })
+  .catch(function () {
+    status.textContent = '날씨를 불러오지 못했어요.';
+  });`
+                }
+            },
+            6: {
+                title: '배포 준비 체크리스트',
+                prompt: '배포 전 확인할 항목을 체크리스트로 만들고, 항목을 클릭하면 체크 표시가 되도록 구현하세요.',
+                hint: 'li를 만들 때 addEventListener("click")을 붙이고, 클릭되면 classList.toggle("done")으로 스타일을 바꾸세요. 체크된 항목 수를 세어 진행률을 표시해도 좋아요.',
+                starter: {
+                    html: `<div class="checklist">
+  <h1>배포 전 체크리스트</h1>
+  <ul id="list">
+    <li>콘솔 오류가 없는지 확인하기</li>
+    <li>모바일 화면에서 레이아웃 확인하기</li>
+    <li>README에 실행 방법 적기</li>
+    <li>main 브랜치에 최종 커밋하기</li>
+  </ul>
+  <p id="progress">0 / 4 완료</p>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #13120f;
+  color: #f2ede3;
+}
+
+.checklist {
+  width: min(400px, 88vw);
+  padding: 24px;
+  border: 1px solid #f2ede3;
+  border-radius: 18px;
+}
+
+h1 { margin-top: 0; font-size: 1.3rem; }
+ul { padding: 0; margin: 0 0 16px; list-style: none; }
+li { padding: 10px 12px; margin-bottom: 8px; border: 1px solid #3a372f; border-radius: 10px; cursor: pointer; }
+li.done { color: #ff5a1f; text-decoration: line-through; border-color: #ff5a1f; }
+#progress { margin: 0; font-size: 0.85rem; color: #bdb6a8; }`,
+                    js: `const items = document.querySelectorAll('#list li');
+const progress = document.getElementById('progress');
+const total = items.length;
+
+// TODO: 각 항목에 클릭 이벤트를 붙여 완료 상태를 토글하고 진행률을 갱신하세요.`
+                },
+                solution: {
+                    html: `<div class="checklist">
+  <h1>배포 전 체크리스트</h1>
+  <ul id="list">
+    <li>콘솔 오류가 없는지 확인하기</li>
+    <li>모바일 화면에서 레이아웃 확인하기</li>
+    <li>README에 실행 방법 적기</li>
+    <li>main 브랜치에 최종 커밋하기</li>
+  </ul>
+  <p id="progress">0 / 4 완료</p>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #13120f;
+  color: #f2ede3;
+}
+
+.checklist {
+  width: min(400px, 88vw);
+  padding: 24px;
+  border: 1px solid #f2ede3;
+  border-radius: 18px;
+}
+
+h1 { margin-top: 0; font-size: 1.3rem; }
+ul { padding: 0; margin: 0 0 16px; list-style: none; }
+li { padding: 10px 12px; margin-bottom: 8px; border: 1px solid #3a372f; border-radius: 10px; cursor: pointer; }
+li.done { color: #ff5a1f; text-decoration: line-through; border-color: #ff5a1f; }
+#progress { margin: 0; font-size: 0.85rem; color: #bdb6a8; }`,
+                    js: `const items = document.querySelectorAll('#list li');
+const progress = document.getElementById('progress');
+const total = items.length;
+
+function updateProgress() {
+  const done = document.querySelectorAll('#list li.done').length;
+  progress.textContent = done + ' / ' + total + ' 완료';
+}
+
+items.forEach(function (item) {
+  item.addEventListener('click', function () {
+    item.classList.toggle('done');
+    updateProgress();
+  });
+});
+
+updateProgress();`
+                }
+            },
+            7: {
+                title: '메모 앱',
+                prompt: '메모를 입력해 추가하고, 삭제 버튼으로 지울 수 있는 간단한 메모 앱을 완성하세요.',
+                hint: '메모 배열을 만들고, 추가/삭제 후 render 함수로 목록 전체를 다시 그리면 상태 관리가 쉬워집니다.',
+                starter: {
+                    html: `<div class="memo">
+  <h1>메모</h1>
+  <form id="form">
+    <input id="input" placeholder="메모를 입력하세요" autocomplete="off">
+    <button type="submit">추가</button>
+  </form>
+  <ul id="list"></ul>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.memo {
+  width: min(400px, 88vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+}
+
+h1 { margin-top: 0; font-size: 1.3rem; }
+form { display: flex; gap: 8px; }
+input { flex: 1; padding: 10px; border: 1px solid #13120f; border-radius: 10px; }
+form button { padding: 10px 14px; border: 0; border-radius: 10px; background: #13120f; color: #f2ede3; cursor: pointer; }
+ul { padding: 0; margin: 16px 0 0; list-style: none; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #ddd; border-radius: 10px; }
+li button { border: 0; background: transparent; color: #ff5a1f; cursor: pointer; font-weight: 700; }`,
+                    js: `const form = document.getElementById('form');
+const input = document.getElementById('input');
+const list = document.getElementById('list');
+const memos = [];
+
+// TODO: 메모를 추가하고 삭제하는 기능을 구현하세요.`
+                },
+                solution: {
+                    html: `<div class="memo">
+  <h1>메모</h1>
+  <form id="form">
+    <input id="input" placeholder="메모를 입력하세요" autocomplete="off">
+    <button type="submit">추가</button>
+  </form>
+  <ul id="list"></ul>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.memo {
+  width: min(400px, 88vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+}
+
+h1 { margin-top: 0; font-size: 1.3rem; }
+form { display: flex; gap: 8px; }
+input { flex: 1; padding: 10px; border: 1px solid #13120f; border-radius: 10px; }
+form button { padding: 10px 14px; border: 0; border-radius: 10px; background: #13120f; color: #f2ede3; cursor: pointer; }
+ul { padding: 0; margin: 16px 0 0; list-style: none; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #ddd; border-radius: 10px; }
+li button { border: 0; background: transparent; color: #ff5a1f; cursor: pointer; font-weight: 700; }`,
+                    js: `const form = document.getElementById('form');
+const input = document.getElementById('input');
+const list = document.getElementById('list');
+const memos = [];
+
+function render() {
+  list.innerHTML = '';
+  memos.forEach(function (memo, index) {
+    const item = document.createElement('li');
+    const text = document.createElement('span');
+    text.textContent = memo;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = '삭제';
+    remove.addEventListener('click', function () {
+      memos.splice(index, 1);
+      render();
+    });
+    item.appendChild(text);
+    item.appendChild(remove);
+    list.appendChild(item);
+  });
+}
+
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+  memos.push(text);
+  input.value = '';
+  render();
+});`
+                }
+            },
+            8: {
+                title: '중복 코드를 함수로 정리하기',
+                prompt: '할 일을 추가하는 코드가 두 군데에 중복되어 있습니다. addTodo 함수를 사용해 중복을 없애 보세요.',
+                hint: '이미 addTodo(text) 함수가 있습니다. 버튼 클릭 이벤트 안의 중복 코드를 지우고 addTodo("CSS 복습하기")를 호출하세요.',
+                starter: {
+                    html: `<div class="app">
+  <h1>오늘의 할 일</h1>
+  <ul id="list"></ul>
+  <button id="add-sample" type="button">예시 추가</button>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.app {
+  width: min(360px, 86vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+}
+
+h1 { margin-top: 0; font-size: 1.3rem; }
+ul { padding: 0; list-style: none; }
+li { padding: 8px 10px; margin-bottom: 8px; border: 1px solid #ddd; border-radius: 8px; }
+button { padding: 10px 14px; border: 0; border-radius: 10px; background: #13120f; color: #f2ede3; cursor: pointer; }`,
+                    js: `const list = document.getElementById('list');
+
+function addTodo(text) {
+  const item = document.createElement('li');
+  item.textContent = text;
+  list.appendChild(item);
+}
+
+addTodo('HTML 복습하기');
+
+document.getElementById('add-sample').addEventListener('click', function () {
+  // TODO: addTodo 함수를 사용해 'CSS 복습하기'를 추가하세요.
+  const item = document.createElement('li');
+  item.textContent = 'CSS 복습하기';
+  list.appendChild(item);
+});`
+                },
+                solution: {
+                    html: `<div class="app">
+  <h1>오늘의 할 일</h1>
+  <ul id="list"></ul>
+  <button id="add-sample" type="button">예시 추가</button>
+</div>`,
+                    css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: sans-serif;
+  background: #f2ede3;
+  color: #13120f;
+}
+
+.app {
+  width: min(360px, 86vw);
+  padding: 24px;
+  border: 1px solid #13120f;
+  border-radius: 18px;
+  background: #fff;
+}
+
+h1 { margin-top: 0; font-size: 1.3rem; }
+ul { padding: 0; list-style: none; }
+li { padding: 8px 10px; margin-bottom: 8px; border: 1px solid #ddd; border-radius: 8px; }
+button { padding: 10px 14px; border: 0; border-radius: 10px; background: #13120f; color: #f2ede3; cursor: pointer; }`,
+                    js: `const list = document.getElementById('list');
+
+function addTodo(text) {
+  const item = document.createElement('li');
+  item.textContent = text;
+  list.appendChild(item);
+}
+
+addTodo('HTML 복습하기');
+
+document.getElementById('add-sample').addEventListener('click', function () {
+  addTodo('CSS 복습하기');
+});`
+                }
+            }
+        };
+
+        var lessonTaskPanel = document.getElementById('lessonTask');
+        var lessonTask = null;
+
+        if (lessonTaskPanel) {
+            var taskParams = new URLSearchParams(window.location.search);
+            var taskTrack = taskParams.get('track');
+            var knownTaskTracks = ['web', 'python', 'java', 'c'];
+            if (knownTaskTracks.indexOf(taskTrack) === -1) taskTrack = 'web';
+
+            var taskWeek = parseInt(taskParams.get('week'), 10);
+            if (!(taskWeek >= 1 && taskWeek <= 8)) taskWeek = 1;
+
+            if (taskTrack === 'web' && webTasks[taskWeek]) {
+                lessonTask = webTasks[taskWeek];
+            }
+        }
+
         liveCodeEls.forEach(function (el) {
             initialCode[el.getAttribute('data-lang')] = el.value;
         });
@@ -670,19 +1440,99 @@ orb.addEventListener('click', function () {
             });
         }
 
-        liveTabs.forEach(function (tab) {
-            tab.addEventListener('click', function () {
-                var lang = tab.getAttribute('data-lang');
+        function setActiveLiveTab(lang) {
+            liveTabs.forEach(function (tab) {
+                var active = tab.getAttribute('data-lang') === lang;
+                tab.classList.toggle('is-active', active);
+                tab.setAttribute('aria-selected', String(active));
+            });
 
-                liveTabs.forEach(function (other) {
-                    var active = other === tab;
-                    other.classList.toggle('is-active', active);
-                    other.setAttribute('aria-selected', String(active));
-                });
+            liveCodeEls.forEach(function (el) {
+                el.hidden = el.getAttribute('data-lang') !== lang;
+            });
+        }
+
+        if (lessonTaskPanel && lessonTask) {
+            lessonTaskPanel.hidden = false;
+
+            var taskTitleEl = document.getElementById('taskTitle');
+            var taskPromptEl = document.getElementById('taskPrompt');
+            var taskHintEl = document.getElementById('taskHint');
+            var taskHintBtn = document.getElementById('taskHintBtn');
+            var taskStarterBtn = document.getElementById('taskStarter');
+            var taskSolutionBtn = document.getElementById('taskSolution');
+
+            if (taskTitleEl) taskTitleEl.textContent = lessonTask.title;
+            if (taskPromptEl) taskPromptEl.textContent = lessonTask.prompt;
+            if (taskHintEl) taskHintEl.textContent = lessonTask.hint;
+
+            var findTaskFocusLang = function (starter, solution) {
+                var langs = ['html', 'css', 'js'];
+                for (var i = 0; i < langs.length; i++) {
+                    if ((starter[langs[i]] || '') !== (solution[langs[i]] || '')) {
+                        return langs[i];
+                    }
+                }
+                return null;
+            };
+
+            var loadTaskCode = function (code, label) {
+                if (!code) return;
+
+                initialCode = {
+                    html: code.html || '',
+                    css: code.css || '',
+                    js: code.js || ''
+                };
 
                 liveCodeEls.forEach(function (el) {
-                    el.hidden = el.getAttribute('data-lang') !== lang;
+                    el.value = initialCode[el.getAttribute('data-lang')] || '';
                 });
+
+                livePresetBtns.forEach(function (other) {
+                    other.classList.remove('is-active');
+                });
+
+                if (taskHintEl) taskHintEl.hidden = true;
+                if (taskHintBtn) {
+                    taskHintBtn.setAttribute('aria-expanded', 'false');
+                    taskHintBtn.textContent = '힌트';
+                }
+
+                var focusLang = findTaskFocusLang(lessonTask.starter, lessonTask.solution);
+                if (focusLang) setActiveLiveTab(focusLang);
+
+                renderLivePreview();
+                if (liveStatus) liveStatus.textContent = label;
+            };
+
+            if (taskStarterBtn) {
+                taskStarterBtn.addEventListener('click', function () {
+                    loadTaskCode(lessonTask.starter, '과제 코드 불러옴');
+                });
+            }
+
+            if (taskSolutionBtn) {
+                taskSolutionBtn.addEventListener('click', function () {
+                    loadTaskCode(lessonTask.solution, '정답 예시 불러옴');
+                });
+            }
+
+            if (taskHintBtn && taskHintEl) {
+                taskHintBtn.addEventListener('click', function () {
+                    var open = taskHintEl.hidden;
+                    taskHintEl.hidden = !open;
+                    taskHintBtn.setAttribute('aria-expanded', String(open));
+                    taskHintBtn.textContent = open ? '힌트 숨기기' : '힌트';
+                });
+            }
+
+            loadTaskCode(lessonTask.starter, '과제 코드 불러옴');
+        }
+
+        liveTabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                setActiveLiveTab(tab.getAttribute('data-lang'));
             });
         });
 

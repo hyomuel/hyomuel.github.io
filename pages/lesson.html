@@ -123,6 +123,18 @@
                         <h3 id="live">라이브 코드로 실습하기</h3>
                         <p>HTML, CSS, JavaScript를 바꾸면 미리보기가 실시간으로 갱신됩니다. 이번 주 개념을 바로 실험해 보세요.</p>
 
+                        <div class="lesson-task" id="lessonTask" hidden>
+                            <p class="lesson-task__kicker">이번 주 코드 과제</p>
+                            <h4 class="lesson-task__title" id="taskTitle"></h4>
+                            <p class="lesson-task__prompt" id="taskPrompt"></p>
+                            <div class="lesson-task__actions">
+                                <button class="btn btn--ghost btn--sm" id="taskStarter" type="button">과제</button>
+                                <button class="btn btn--ghost btn--sm" id="taskHintBtn" type="button" aria-expanded="false" aria-controls="taskHint">힌트</button>
+                                <button class="btn btn--ghost btn--sm" id="taskSolution" type="button">정답 예시</button>
+                            </div>
+                            <p class="lesson-task__hint" id="taskHint" hidden></p>
+                        </div>
+
                         <div class="live-editor reveal" id="liveEditor">
                             <div class="live-editor__pane">
                                 <div class="live-editor__tabs" role="tablist" aria-label="코드 종류">

@@ -2666,6 +2666,60 @@ textarea {
     }
 }
 
+/* 주차별 코드 과제 */
+
+.lesson-task {
+    margin: 1.5rem 0 1rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--line-strong);
+    border-radius: calc(var(--radius) - 8px);
+    background: var(--paper-2);
+}
+
+.lesson-task__kicker {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.lesson-task__title {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+}
+
+.lesson-task__prompt {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.7;
+}
+
+.lesson-task__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.lesson-task__actions .btn[aria-expanded="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.lesson-task__hint {
+    margin: 1rem 0 0;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid var(--accent);
+    background: rgba(255, 90, 31, 0.08);
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
 /* 라이브 코드 에디터 */
 
 .live-editor {
