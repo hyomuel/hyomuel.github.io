@@ -62,6 +62,7 @@ npx serve .
 
 `pages/study.html`은 공부할 언어를 고르면 해당 언어의 8주 로드맵을 보여주는 페이지입니다.
 
+- 메인 페이지(`index.html`)의 상단 내비게이션 `04 학습`, 학습 허브 CTA 섹션, 푸터 링크로 이동할 수 있고, 학습 허브에서는 상단 내비게이션·브랜드·푸터의 `메인 페이지` 링크로 돌아옵니다
 - 웹 기초(HTML·CSS·JavaScript), Python, Java, C 4개 트랙 제공
 - 언어 카드를 선택하면 로드맵 제목·설명·태그·주차별 목표와 결과물이 갱신됨
 - 선택한 언어는 `localStorage`(`hyomuel-study-language`)에 저장되어 다음 방문 시에도 유지됨
